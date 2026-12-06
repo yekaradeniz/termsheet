@@ -1,0 +1,63 @@
+# Copy this file to .github/workflows/termsheet.yml in your own private copy of the repository.
+#
+# Repository secrets it needs (Settings > Secrets and variables > Actions):
+#   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN
+#   TERMSHEET_CONFIG   the whole content of your config.json
+name: termsheet monthly report
+
+on:
+  schedule:
+    # 06:00 UTC on the 1st. GitHub can start a scheduled run hours late.
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "One account, by part of its name or by its id. Empty runs all."
+        required: false
+        default: ""
+      dry_run:
+        description: "'true' reads everything and creates nothing."
+        required: false
+        default: "true"
+
+concurrency:
+  group: termsheet
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      TERMSHEET_CONFIG: ${{ secrets.TERMSHEET_CONFIG }}
+      TERMSHEET_DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
+      ONLY: ${{ github.event.inputs.only }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Write the config from the secret
+        run: printf '%s' "$TERMSHEET_CONFIG" > config.json
+      - name: Run the report
+        run: |
+          if [ -n "$ONLY" ]; then
+            python3 termsheet.py run --only "$ONLY"
+          else
+            python3 termsheet.py run
+          fi
+      # The month mark is committed so a second trigger in the same month mails nobody.
+      - name: Save the month mark
+        if: success() && env.TERMSHEET_DRY_RUN != '1'
+        run: |
+          if [ -n "$(git status --porcelain termsheet_state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add termsheet_state.json
+            git commit -m "chore: mark report month as sent"
+            git push
+          fi

@@ -1,0 +1,15 @@
+{
+  "sender_name": "Your Name",
+  "top_n": 250,
+  "link_sharing": false,
+  "login_customer_id": "",
+  "reports": [
+    {
+      "accounts": [
+        {"id": "123-456-7890", "name": "Example Store"}
+      ],
+      "recipients": ["client@example.com"],
+      "language": "en"
+    }
+  ]
+}
