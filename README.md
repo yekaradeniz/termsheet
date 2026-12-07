@@ -9,6 +9,12 @@ Last month's Google Ads search terms, in a Google Sheet, in your client's inbox.
   <img src="https://img.shields.io/badge/Google%20Ads-read--only-d97706" alt="Read-only on Google Ads">
 </p>
 
+<p>
+  <img src="docs/sheet.svg" width="880" alt="Example of the Google Sheet termsheet creates: search terms with campaign, clicks, cost, average CPC, impressions and conversions, and two terms marked in red by the client">
+</p>
+
+A drawing of the sheet with example data, not a screenshot of a real account.
+
 On the 1st of the month termsheet does four things for each account:
 
 1. Reads the top 250 search terms of the previous month by cost. Search, Shopping and Performance Max together.

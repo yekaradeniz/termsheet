@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+  <title>Example of the Google Sheet termsheet creates, with two search terms marked in red by the client</title>
+  <rect width="880" height="300" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="879" height="299" fill="none" stroke="#d0d7de"/>
+  <rect x="1" y="1" width="878" height="40" fill="#f6f8fa"/>
+  <text x="16" y="26" font-size="15" font-weight="600" fill="#1f2328">Search terms, November 2026 (example data)</text>
+
+  <rect x="1" y="41" width="878" height="34" fill="#e8f0fe"/>
+  <g font-weight="600" fill="#1f2328">
+    <text x="16" y="63">Search term</text>
+    <text x="300" y="63">Campaign</text>
+    <text x="512" y="63" text-anchor="end">Clicks</text>
+    <text x="592" y="63" text-anchor="end">Cost</text>
+    <text x="672" y="63" text-anchor="end">Avg. CPC</text>
+    <text x="772" y="63" text-anchor="end">Impr.</text>
+    <text x="862" y="63" text-anchor="end">Conv.</text>
+  </g>
+
+  <rect x="1" y="109" width="878" height="34" fill="#fde2e1"/>
+  <rect x="1" y="211" width="878" height="34" fill="#fde2e1"/>
+
+  <g fill="#1f2328">
+    <text x="16" y="97">running shoes for flat feet</text><text x="300" y="97">Search: Running</text>
+    <text x="512" y="97" text-anchor="end">412</text><text x="592" y="97" text-anchor="end">$318.40</text><text x="672" y="97" text-anchor="end">$0.77</text><text x="772" y="97" text-anchor="end">9,840</text><text x="862" y="97" text-anchor="end">31</text>
+
+    <text x="16" y="131">free running shoes</text><text x="300" y="131">Search: Running</text>
+    <text x="512" y="131" text-anchor="end">288</text><text x="592" y="131" text-anchor="end">$201.60</text><text x="672" y="131" text-anchor="end">$0.70</text><text x="772" y="131" text-anchor="end">7,115</text><text x="862" y="131" text-anchor="end">0</text>
+
+    <text x="16" y="165">trail shoes waterproof</text><text x="300" y="165">Shopping: All products</text>
+    <text x="512" y="165" text-anchor="end">240</text><text x="592" y="165" text-anchor="end">$187.20</text><text x="672" y="165" text-anchor="end">$0.78</text><text x="772" y="165" text-anchor="end">6,402</text><text x="862" y="165" text-anchor="end">19</text>
+
+    <text x="16" y="199">marathon shoes men</text><text x="300" y="199">Performance Max</text>
+    <text x="512" y="199" text-anchor="end">198</text><text x="592" y="199" text-anchor="end">$164.34</text><text x="672" y="199" text-anchor="end">$0.83</text><text x="772" y="199" text-anchor="end">5,230</text><text x="862" y="199" text-anchor="end">14</text>
+
+    <text x="16" y="233">how to repair shoe sole</text><text x="300" y="233">Search: Running</text>
+    <text x="512" y="233" text-anchor="end">176</text><text x="592" y="233" text-anchor="end">$112.64</text><text x="672" y="233" text-anchor="end">$0.64</text><text x="772" y="233" text-anchor="end">4,988</text><text x="862" y="233" text-anchor="end">0</text>
+
+    <text x="16" y="267">lightweight running shoes women</text><text x="300" y="267">Shopping: All products</text>
+    <text x="512" y="267" text-anchor="end">151</text><text x="592" y="267" text-anchor="end">$108.72</text><text x="672" y="267" text-anchor="end">$0.72</text><text x="772" y="267" text-anchor="end">4,120</text><text x="862" y="267" text-anchor="end">11</text>
+  </g>
+
+  <g stroke="#d0d7de">
+    <line x1="1" y1="75" x2="879" y2="75"/><line x1="1" y1="109" x2="879" y2="109"/><line x1="1" y1="143" x2="879" y2="143"/>
+    <line x1="1" y1="177" x2="879" y2="177"/><line x1="1" y1="211" x2="879" y2="211"/><line x1="1" y1="245" x2="879" y2="245"/>
+    <line x1="1" y1="279" x2="879" y2="279"/>
+  </g>
+  <text x="16" y="293" font-size="12" fill="#656d76">Red rows: the client marked these terms. You add them as negative keywords.</text>
+</svg>
